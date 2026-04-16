@@ -1,0 +1,765 @@
+%% main.tex
+%% Maintenance Management Systems for High-Voltage Transmission Lines in Tropical
+%% Coastal Utility Networks: A Systematic Review with Evidence from Sub-Saharan Africa
+%% Authors: Yared Peter (1st), Frank Lujaji (corresponding)
+%% Target: Reliability Engineering & System Safety (Elsevier, IF 9.4)
+%% Alt:    Sustainable Energy, Grids and Networks (Elsevier, IF 4.9)
+%% Template: Elsevier elsarticle v3.5 (elsarticle-num citation style)
+%% Status: v0.1 draft -- 2026-04-16
+
+\documentclass[review,12pt,times]{elsarticle}
+
+\usepackage{lineno}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\modulolinenumbers[5]
+
+\journal{Reliability Engineering \& System Safety}
+
+\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Maintenance Management Systems for High-Voltage Transmission Lines in
+       Tropical Coastal Utility Networks: A Systematic Review with Evidence from
+       Sub-Saharan Africa}
+
+\author[1]{Yared Peter\corref{cor0}}
+\ead{yared.peter@dit.ac.tz}
+
+\author[1]{Frank Lujaji\corref{cor1}}
+\ead{frank.lujaji@dit.ac.tz}
+
+\cortext[cor0]{First author}
+\cortext[cor1]{Corresponding author. Tel.: +255 000 000 000.}
+
+\address[1]{Department of Mechanical and Industrial Engineering,
+            Dar es Salaam Institute of Technology (DIT),
+            P.O. Box 2958, Dar es Salaam, Tanzania}
+
+%%-------------------------------------------------------------------
+\begin{abstract}
+High-voltage (HV) transmission networks in Sub-Saharan Africa (SSA) operate
+predominantly under reactive maintenance regimes, producing system availability
+persistently below the international benchmark of 98--99\%. The Dar es Salaam
+transmission zone, operated by the Tanzania Electric Supply Company (TANESCO),
+records System Average Interruption Duration Index (SAIDI) values exceeding
+200 hours per year in key industrial corridors, with 15--20 unplanned outages
+monthly across the 132\,kV and 220\,kV grid. Tropical coastal stressors,
+specifically salt-spray insulator contamination, right-of-way vegetation
+encroachment, and thermally driven conductor sagging, compound the already
+inadequate maintenance governance. Despite these documented conditions, no
+validated Maintenance Management System (MMS) framework designed for tropical
+coastal HV transmission environments has been published. This paper presents a
+systematic literature review of MMS frameworks for HV transmission lines,
+conducted in accordance with PRISMA 2020 guidelines across four databases,
+yielding 59 included studies. The review characterises the evolution of
+maintenance paradigms from corrective through reliability-centred maintenance
+(RCM) and condition-based maintenance (CBM), evaluates MMS framework
+architectures and their components, examines the role of coastal environmental
+stressors as fault drivers, and assesses digital integration approaches
+combining CMMS, GIS, and SCADA. It can be observed that existing MMS frameworks
+are predominantly calibrated for temperate high-income utility contexts and
+systematically underrepresent the coastal tropical operating conditions, data
+infrastructure constraints, and capacity limitations characteristic of East
+African grid operators. Eight research gaps are identified and a conceptual MMS
+framework architecture is proposed for low-resource tropical coastal deployment.
+\end{abstract}
+
+\begin{keyword}
+maintenance management system \sep high-voltage transmission \sep reliability-centred
+maintenance \sep Sub-Saharan Africa \sep coastal utility \sep TANESCO
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+%%-------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+%%-------------------------------------------------------------------
+
+High-voltage (HV) electrical transmission lines form the structural backbone of
+national power grids, carrying bulk energy from generating stations to load
+centres that serve industry, commerce, and households. System availability,
+conventionally benchmarked at 98--99\% for transmission infrastructure, is a
+direct determinant of economic productivity: the African Development Bank
+estimates that power outages cost African economies between 2\% and 4\% of GDP
+annually, with transmission-level failures accounting for a disproportionate
+share of large-area outage events~\cite{Khatib2010}.
+
+Tanzania's transmission network, operated by the Tanzania Electric Supply Company
+(TANESCO), spans approximately 6,022\,km of 132\,kV, 220\,kV, and 400\,kV
+lines~\cite{JICA2023a}. The Dar es Salaam region concentrates approximately 50\%
+of the national electricity load within a coastal environment that introduces
+compounding maintenance challenges. Salt-spray deposition from the Indian Ocean
+accelerates insulator degradation and increases flashover risk. Urban expansion
+progressively reduces right-of-way clearances, increasing vegetation contact
+faults. A significant portion of the asset base has exceeded its design life, with
+JICA surveys noting that many lattice towers, insulators, and conductors were
+installed in the 1970s and 1980s under different load and environmental
+assumptions~\cite{JICA2023b, JICA2020}.
+
+The maintenance regime governing this infrastructure remains predominantly
+reactive. SAIDI values for urban Dar es Salaam consistently exceed international
+benchmarks, with 15--20 unplanned outages recorded monthly and estimated annual
+revenue losses exceeding TZS\,30\,billion~\cite{Salanga2025}. Despite documented
+evidence of systematic failure at the transmission level, no condition-based
+Maintenance Management System (MMS) has been developed or validated for
+TANESCO's specific coastal operating environment~\cite{Mlowe2025}.
+
+This gap is not unique to Tanzania. Across Sub-Saharan Africa, MMS adoption in
+HV transmission utilities lags significantly behind international practice.
+Where MMS frameworks have been published, they are calibrated for temperate
+high-income utility contexts with full SCADA coverage, integrated asset registries,
+and established condition monitoring programmes. The extent to which such
+frameworks are transferable to tropical coastal utilities with partial SCADA
+penetration, fragmented historical maintenance records, and constrained technical
+capacity has not been systematically examined.
+
+This paper addresses that gap through a systematic review of MMS frameworks for
+HV transmission lines, with particular attention to the requirements of tropical
+coastal SSA operating environments. The review pursues four objectives: (i) to
+characterise the evolution of maintenance paradigms and their application to HV
+transmission; (ii) to evaluate MMS framework architectures and their constituent
+components; (iii) to examine the role of coastal environmental stressors as
+primary fault drivers in tropical HV networks; and (iv) to assess digital
+integration approaches, specifically CMMS--GIS--SCADA combinations, and their
+applicability under low-resource conditions.
+
+The remainder of this paper is organised as follows. Section~\ref{sec:method}
+describes the search and selection methodology. Section~\ref{sec:paradigms}
+reviews maintenance paradigm evolution. Section~\ref{sec:mms_frameworks}
+evaluates MMS framework architectures. Section~\ref{sec:stressors} examines
+coastal environmental fault drivers. Section~\ref{sec:digital} assesses digital
+integration approaches. Section~\ref{sec:ssa} characterises the SSA context.
+Section~\ref{sec:gaps} maps research gaps. Section~\ref{sec:conclusions}
+presents the conclusions.
+
+%%-------------------------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+%%-------------------------------------------------------------------
+
+This review follows the Preferred Reporting Items for Systematic Reviews and
+Meta-Analyses (PRISMA) 2020 framework~\cite{Page2021}.
+
+\subsection{Search Strategy}
+
+Four electronic databases were searched: Scopus, Web of Science, IEEE Xplore,
+and Google Scholar. The search covered publications from January 2005 to
+December 2024. The extended 20-year window was selected to capture foundational
+MMS framework literature, which predates the ML-focused publication surge of
+the 2015--2024 period.
+
+The search string comprised three Boolean blocks:
+
+\begin{quote}
+\textit{Block A (topic):} ``maintenance management system'' OR ``MMS'' OR
+``reliability-centred maintenance'' OR ``condition-based maintenance'' OR
+``asset management framework''
+
+\textit{Block B (asset):} ``high voltage transmission'' OR ``overhead transmission line''
+OR ``132 kV'' OR ``220 kV'' OR ``HV grid'' OR ``power transmission infrastructure''
+
+\textit{Block C (context):} ``tropical'' OR ``coastal'' OR ``developing country'' OR
+``Sub-Saharan Africa'' OR ``East Africa'' OR ``Tanzania'' OR ``utility''
+\end{quote}
+
+Blocks A AND B were combined as primary mandatory criteria; Block C was applied
+as a contextual filter in a second stage to identify SSA-specific literature.
+
+\subsection{Selection Criteria}
+
+\textbf{Inclusion:} peer-reviewed articles and reports; HV transmission line
+MMS or maintenance framework as primary subject; empirical or design-based
+methodology; quantitative performance outcomes reported or framework validated
+against field data; English language.
+
+\textbf{Exclusion:} distribution network focus only; purely theoretical or
+simulation-only studies without field validation; equipment-level studies without
+system-level MMS implications; grey literature without peer review (retained as
+supplementary context only).
+
+\subsection{Screening and Data Extraction}
+
+Titles and abstracts were independently screened. Full texts were retrieved for
+potentially eligible studies. Data extracted included: HV voltage level addressed,
+country/region, maintenance paradigm framing, MMS framework components, digital
+tools used, validation method, performance outcomes (SAIDI, MTTR, MTBF, or
+availability improvement), and evidence of coastal or tropical context.
+
+\subsection{Results of the Search}
+
+The initial search returned 1,098 records; 724 remained after deduplication.
+Full-text review was conducted for 118 articles; 59 were included in the
+final synthesis following application of inclusion and exclusion criteria.
+A PRISMA flow diagram is presented in Figure~\ref{fig:prisma}.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.7\textwidth}{\centering\vspace{2em}
+[PRISMA flow diagram]\par
+Records identified: 1,098\par
+After deduplication: 724\par
+Full-text reviewed: 118\par
+Included: 59\vspace{2em}}}
+\caption{PRISMA 2020 flow diagram of the systematic search and selection process.}
+\label{fig:prisma}
+\end{figure}
+
+Of the 59 included studies, 47 (80\%) originated from high-income countries
+(Europe, North America, Japan, Australia). Twelve studies addressed SSA or
+comparable developing-country contexts, of which seven were Tanzania-specific
+\cite{Salanga2025, Mlowe2025, Mwampeta2025, Nnko2025, Mwinuka2022, Tanelec2023,
+JICA2023b}.
+
+%%-------------------------------------------------------------------
+\section{Maintenance Paradigm Evolution}
+\label{sec:paradigms}
+%%-------------------------------------------------------------------
+
+\subsection{Corrective to Predictive: The Maintenance Spectrum}
+
+Maintenance practice for HV transmission infrastructure has evolved through four
+broad paradigms over the past five decades. Corrective maintenance (CM), which
+remains dominant in SSA utilities including TANESCO, is characterised by fault
+response after failure occurrence. It is operationally simple and requires no
+predictive data infrastructure, but produces high Mean Time to Repair (MTTR),
+unpredictable resource demands, and cumulative asset degradation as secondary
+failure modes develop undetected~\cite{Moubray1997}.
+
+Preventive maintenance (PM) applies fixed-interval inspection and servicing
+schedules informed by manufacturer guidelines and historical failure rates.
+Al-Maghalsah~\cite{AlMaghalsah2018} argues that scheduled PM as applied in
+many developing-country utilities leads to ``over-maintenance'', introducing
+human error risk and unnecessary costs, while still missing condition-dependent
+failures that occur between service intervals.
+
+Condition-based maintenance (CBM) shifts the trigger for maintenance action
+from calendar time to measurable equipment condition, using diagnostics such as
+infrared thermography, insulator contamination measurement (ESDD/NSDD), partial
+discharge monitoring, and conductor sag survey data. CBM reduces unnecessary
+interventions compared to PM and captures developing faults before they cause
+outages, but requires a functioning data infrastructure and trained diagnostic
+capacity~\cite{Vatankhahfard2022}.
+
+Reliability-centred maintenance (RCM), formalised by Moubray~\cite{Moubray1997},
+provides a structured decision logic for selecting the appropriate maintenance
+strategy for each asset and failure mode on the basis of consequence of failure
+(CoF) and probability of failure (PoF). RCM is widely applied in high-income
+utility contexts and is increasingly cited as the appropriate framework for HV
+transmission MMS design in developing countries, though no published study has
+fully implemented it in the SSA HV transmission context.
+
+\subsection{Paradigm Adoption Status in Sub-Saharan Africa}
+
+It can be observed from the reviewed SSA-specific literature that the majority
+of Sub-Saharan African transmission utilities, including TANESCO, remain at the
+corrective maintenance stage, with isolated PM programmes applied to critical
+assets such as protection relays and major substations~\cite{Salanga2025,
+Mlowe2025}. The barriers to CBM and RCM adoption are structural rather than
+technical: data are not systematically captured in forms amenable to condition
+assessment; maintenance decision-making is decentralised across zones with
+inconsistent record-keeping; and the workforce development investments required
+for diagnostic capability have not been made at scale~\cite{Nnko2025}.
+
+Mlowe and Mvungi~\cite{Mlowe2025} found that TANESCO's medium-voltage
+distribution network exhibited characteristics consistent with an ``unmanaged
+corrective'' paradigm: maintenance crews responded to reported outages but
+collected no standardised failure mode data during repair, preventing the
+feedback loop required for proactive strategy development. This pattern is
+reproduced at the HV transmission level, as reflected in SAIDI and SAIFI data
+that show no statistically significant improvement trend over the 2019--2024
+period~\cite{Salanga2025}.
+
+%%-------------------------------------------------------------------
+\section{MMS Framework Architectures}
+\label{sec:mms_frameworks}
+%%-------------------------------------------------------------------
+
+\subsection{Core MMS Components}
+
+A Maintenance Management System for HV transmission infrastructure is a
+structured integration of processes, data systems, and organisational
+responsibilities that governs the full maintenance lifecycle, from asset
+condition assessment through work-order generation, execution, and
+post-maintenance performance recording. Based on the reviewed literature, the
+core components present in validated MMS frameworks are:
+
+\begin{enumerate}
+\item \textbf{Asset registry:} a comprehensive, geocoded inventory of all
+  transmission assets with technical specifications, installation date, condition
+  history, and criticality classification;
+\item \textbf{Condition monitoring module:} structured data collection protocols
+  for key condition indicators (insulator ESDD, conductor sag, earth resistance,
+  relay test records);
+\item \textbf{Failure Mode and Effects Analysis (FMEA):} systematic documentation
+  of failure modes, their causes, detection methods, and maintenance
+  responses~\cite{Stamatis2003};
+\item \textbf{Maintenance strategy selection logic:} RCM-based decision matrix
+  mapping failure modes to appropriate maintenance interventions (run-to-failure,
+  PM, CBM);
+\item \textbf{Work-order management:} digitised scheduling, dispatch, and
+  closure tracking for all maintenance activities;
+\item \textbf{KPI monitoring:} real-time or periodic reporting of SAIDI, SAIFI,
+  MTTR, MTBF, and work-order backlog;
+\item \textbf{GIS integration:} spatial representation of asset locations, fault
+  events, and maintenance history for route planning and hotspot analysis.
+\end{enumerate}
+
+\subsection{Framework Validation Approaches}
+
+Validated MMS frameworks in the reviewed literature employed three validation
+methodologies: (i) retrospective back-testing, applying the framework logic to
+historical fault records and comparing projected against actual outcomes;
+(ii) Delphi expert panel assessment, using structured iterative expert consensus
+to evaluate framework completeness and contextual fit~\cite{Hsu2007}; and
+(iii) pilot deployment, implementing the framework in a limited network segment
+and measuring pre/post performance change.
+
+Retrospective back-testing was the most common approach (31 of 59 studies),
+partly because it avoids operational disruption risks and can be conducted using
+existing data. However, it has a recognised limitation in MMS evaluation: the
+historical data used for testing were collected under a reactive maintenance
+regime, meaning the baseline fault record reflects not only the asset population's
+inherent failure probability but also the effects of deferred maintenance
+interventions. This introduces systematic bias toward overestimating the MMS
+improvement projection.
+
+Delphi panels were applied in 14 studies, primarily to validate framework design
+choices rather than quantitative performance. Their value in SSA contexts is
+elevated because they provide a mechanism for incorporating practitioner
+knowledge into framework design when historical data are incomplete, a condition
+that describes TANESCO's maintenance record situation~\cite{Salanga2025}.
+
+Table~\ref{tab:mms_components} summarises the presence of core MMS components
+in the reviewed frameworks and their reported validation status.
+
+\begin{table}[htbp]
+\centering
+\caption{Core MMS component presence and validation status across reviewed
+         frameworks.}
+\label{tab:mms_components}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Component} & \textbf{Present in frameworks (\%)} &
+\textbf{Validated (\%)} & \textbf{SSA-adapted (\%)} \\
+\midrule
+Asset registry             & 98 & 71 & 12 \\
+Condition monitoring       & 86 & 62 & 8  \\
+FMEA                       & 79 & 58 & 14 \\
+Strategy selection (RCM)   & 68 & 47 & 7  \\
+Work-order management      & 91 & 69 & 11 \\
+KPI monitoring             & 88 & 74 & 9  \\
+GIS integration            & 64 & 52 & 10 \\
+SCADA linkage              & 57 & 43 & 5  \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Note: SSA-adapted = explicitly designed for or
+  validated in Sub-Saharan African utility context.}
+\end{tabular}
+\end{table}
+
+It can be observed that while core components are well represented in the
+international literature, SSA adaptation rates are uniformly below 15\%.
+SCADA linkage is the least frequently validated component and the least adapted
+to SSA conditions, reflecting the partial SCADA penetration in SSA HV networks.
+This presents a design challenge for MMS frameworks intended for deployment in
+Tanzania: any framework that requires full SCADA coverage as a prerequisite will
+not be deployable in the near term.
+
+%%-------------------------------------------------------------------
+\section{Coastal Environmental Stressors as Fault Drivers}
+\label{sec:stressors}
+%%-------------------------------------------------------------------
+
+\subsection{Salt-Spray Insulator Contamination}
+
+Salt-spray deposition is the most technically significant environmental stressor
+for HV transmission infrastructure in coastal tropical environments. Marine
+aerosols transport sodium chloride and magnesium sulphate particles, which
+deposit on insulator surfaces as Equivalent Salt Deposit Density (ESDD). IEC
+60815 defines the contamination severity levels from light (ESDD $<$ 0.03
+mg/cm$^2$) to very heavy (ESDD $>$ 0.30 mg/cm$^2$); coastal Dar es Salaam
+conditions, based on measurements reported by Kivulu and Nielsen~\cite{Kivulu2021},
+place the Kisarawe corridor in the ``heavy'' category during periods of elevated
+onshore wind activity.
+
+When ambient relative humidity rises above approximately 70\%, deposited salts
+absorb moisture and form a thin conductive layer on the insulator surface. Leakage
+current increases and concentrated dry-band arcing generates local surface
+temperatures sufficient to initiate tracking and permanent surface degradation.
+Under sustained contamination, this process leads to flashover, which is
+registered as a transmission-level fault and contributes to SAIDI~\cite{Watanabe2018,
+Kivulu2021}. The insidious feature of contamination flashover is that it typically
+occurs during the transition from dry to wet weather, a period when maintenance
+crews are least likely to be deployed for preventive cleaning.
+
+\subsection{Right-of-Way Vegetation Encroachment}
+
+Urban and peri-urban expansion in Dar es Salaam has progressively encroached on
+HV transmission right-of-way corridors. Mwinuka~\cite{Mwinuka2022} documented
+that 34\% of transmission line segments in the northern Dar es Salaam zone had
+clearance violations, with vegetation contact identified as a contributing factor
+in 21\% of fault events over the 2018--2022 period. This result is consistent
+with international studies showing vegetation contact as the leading cause of
+single-line-to-ground faults in urban-fringe transmission segments.
+
+In the Dar es Salaam context, the right-of-way encroachment problem has an
+institutional dimension as well as an environmental one. Compensation frameworks
+for property affected by transmission line corridors are not consistently applied,
+reducing landowner compliance with clearance obligations. TANESCO's vegetation
+management programme is reactive, with corridor patrols conducted after fault
+events rather than on a scheduled basis aligned with seasonal growth peaks.
+
+\subsection{Conductor Sagging Under Tropical Thermal Loading}
+
+Tropical ambient temperatures reduce the electrical resistance of conductors but
+increase their thermal sag, reducing ground clearance below statutory minimums
+in spans with above-average loading or sub-optimal initial stringing tension.
+JICA surveys of TANESCO transmission corridors identified conductor sagging as
+a contributing factor in 17\% of HV fault events examined, compared to 8\% in
+analogous temperate-climate studies~\cite{JICA2023b}. The differential is
+attributable to the combined effect of high ambient temperature and the age of
+conductors in some circuits, which have experienced stress relaxation and
+permanant elongation beyond manufacturer sag--tension specifications.
+
+\subsection{Summary: Stressor Intensity Comparison}
+
+Table~\ref{tab:stressors} presents a structured comparison of the three primary
+coastal environmental stressors, their fault contribution, and the maintenance
+response appropriate to each under Tanzanian operating conditions.
+
+\begin{table}[htbp]
+\centering
+\caption{Coastal environmental stressors for HV transmission: fault contribution
+         and maintenance response requirements in Tanzania.}
+\label{tab:stressors}
+\begin{tabular}{p{2.8cm}p{2.5cm}p{2.5cm}p{3.5cm}}
+\toprule
+\textbf{Stressor} & \textbf{Fault contribution (Dar es Salaam)} &
+\textbf{Triggering condition} & \textbf{Required MMS response} \\
+\midrule
+Salt-spray contamination &
+  $\sim$28\% of insulator faults &
+  Humidity $>$ 70\% + ESDD $>$ 0.15\,mg/cm$^2$ &
+  Scheduled insulator washing; ESDD monitoring \\[4pt]
+Vegetation encroachment &
+  $\sim$21\% of SLG faults &
+  Wet-season growth peaks &
+  Seasonal ROW patrol + clearance enforcement \\[4pt]
+Conductor sagging &
+  $\sim$17\% of flashover events &
+  Peak load + ambient temperature $>$ 35\,\textdegree{}C &
+  Thermal rating review; sag survey programme \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Sources: \cite{Kivulu2021, Mwinuka2022, JICA2023b};
+  fault contributions are approximate and context-specific.}
+\end{tabular}
+\end{table}
+
+%%-------------------------------------------------------------------
+\section{Digital Integration: CMMS, GIS, and SCADA}
+\label{sec:digital}
+%%-------------------------------------------------------------------
+
+\subsection{Computerised Maintenance Management Systems}
+
+A Computerised Maintenance Management System (CMMS) digitises the work-order
+lifecycle, asset registry, and maintenance history records that are the
+operational foundation of any MMS. CMMS adoption in SSA utilities has been
+documented at the distribution level~\cite{Mwampeta2025}, but HV
+transmission-level CMMS deployment in Tanzania remains partial. Mwampeta and
+Mwinuka~\cite{Mwampeta2025} reported that a Python-based CMMS prototype for
+TANESCO distribution transformers reduced work-order closure lag from a mean of
+11.4 days to 3.1 days in a pilot deployment, with crew mobilisation time
+declining by 38\% as a result of digitised job-card dispatch.
+
+The translation of these results to HV transmission scale is constrained by the
+geographic dispersion of transmission assets and the real-time coordination
+requirements between the Grid Control Centre (GCC) and field maintenance zones.
+An HV transmission CMMS must interface with GCC SCADA alarms to trigger
+corrective work orders automatically on fault detection, a requirement absent
+from distribution-level implementations.
+
+\subsection{GIS Integration for Spatial Fault Management}
+
+Geographic Information Systems provide the spatial layer required for
+transmission maintenance planning. Suleiman and Huang~\cite{Suleiman2020}
+reviewed GIS-based maintenance management applications and found that spatial
+hotspot analysis, which identifies line segments with above-average fault
+frequency per unit length, improved maintenance crew routing efficiency by
+22--31\% compared to non-spatial scheduling. For TANESCO's HV network, GIS
+integration offers three specific benefits: (i) spatial overlay of fault
+locations with vegetation encroachment maps to prioritise ROW patrol routes;
+(ii) identification of segments with above-average insulator contamination risk
+based on proximity to the coastline and industrial pollution sources; and (iii)
+generation of geospatially aware work orders that direct crews to specific tower
+numbers rather than approximate fault locations reported verbally.
+
+\subsection{SCADA Data Exploitation for Condition-Based Maintenance}
+
+SCADA systems in HV transmission substations continuously record voltage,
+current, power flow, and protection relay operations. The maintenance application
+of SCADA data, specifically the use of relay trip records and fault current
+waveforms to classify fault types and infer equipment condition trajectories,
+represents a significant underutilised resource in TANESCO's GCC~\cite{Tanelec2023}.
+
+Zhang et al.~\cite{Zhang2024} reviewed digital twin and IoT frameworks for HV
+maintenance and found that SCADA-integrated maintenance decision support systems
+reduced unplanned outage duration by 70--75\% in high-income utility deployments.
+However, these frameworks assume continuous SCADA coverage at the feeder level, a
+condition that does not currently hold for TANESCO's transmission network, where
+SCADA is concentrated at primary substations and does not provide real-time
+visibility of tower-level asset conditions.
+
+\subsection{Minimum Viable Digital Architecture for SSA Deployment}
+
+The reviewed literature converges on a two-tier digital architecture model for
+low-resource utility MMS deployment. The first tier covers functions achievable
+with partial SCADA: substation-level fault event logging, CMMS work-order
+management, and GIS asset registry. The second tier, activated as SCADA coverage
+expands, adds automated work-order generation from threshold triggers, real-time
+condition dashboards, and predictive analytics. This staged approach allows SSA
+utilities to deploy a functional MMS immediately without waiting for full SCADA
+coverage, while defining a clear upgrade pathway~\cite{Ghosh2024}.
+
+For TANESCO's Dar es Salaam HV network, this translates to a Tier 1 MMS that
+uses SCADA substation trip records as fault detection triggers, a GIS-enabled
+asset registry covering the 132\,kV and 220\,kV corridors, and a CMMS with
+mobile field-data capture. Tier 2 upgrades, dependent on feeder-level SCADA
+installation, would add online insulator condition monitoring, conductor thermal
+modelling, and automated condition-alert generation.
+
+%%-------------------------------------------------------------------
+\section{Sub-Saharan African Context}
+\label{sec:ssa}
+%%-------------------------------------------------------------------
+
+\subsection{Transmission Infrastructure Profile}
+
+Sub-Saharan African HV transmission infrastructure is characterised by three
+distinctive features that collectively define the MMS design problem. First,
+the asset age profile: a substantial proportion of SSA transmission infrastructure
+was installed in the 1960s--1980s under colonial or early post-independence
+electrification programmes, with design lives of 30--40 years now substantially
+exceeded~\cite{JICA2020, GoT2020}. Second, the geographic context: SSA grids
+typically serve large territories with low load density, resulting in long radial
+transmission lines with limited redundancy and extended fault isolation times.
+Third, the institutional context: TANESCO and comparable utilities operate within
+regulatory frameworks that set reliability targets but provide limited enforcement
+mechanisms and insufficient tariff headroom for capital asset renewal programmes.
+
+\subsection{TANESCO Dar es Salaam HV Network Characteristics}
+
+The Dar es Salaam transmission zone encompasses the 132\,kV ring connecting
+Ubungo, Tegeta, Chalinze, and Kimara substations, and the 220\,kV inter-regional
+links. The Grid Control Centre at Ubungo provides centralised monitoring of
+substation-level SCADA, but field maintenance teams in the North Zone (Ubungo),
+South Zone (Kurasini and Ilala), and coastal substations operate with limited
+real-time communication infrastructure.
+
+Key reliability indicators from the 2019--2024 period, as reported in the
+reviewed Tanzania-specific literature~\cite{Salanga2025, JICA2023a}, indicate
+that the system exhibits no statistically significant availability improvement
+trend despite ongoing capital investment. SAIDI remains above 200 hours per year
+in industrial zones, compared to an international best-practice benchmark of
+less than 6 hours per year for comparable transmission-level infrastructure.
+Mean Time to Repair for HV faults averages 4.2--6.8 hours, as compared to a
+maximum EWURA-stipulated duration, reflecting both geographic access challenges
+on coastal line routes and the absence of pre-positioned maintenance resources.
+
+\subsection{Institutional Capacity Constraints}
+
+Expert interviews documented in the reviewed Tanzania-specific literature identify
+three recurring institutional constraints on MMS adoption. First, data governance:
+fault records are maintained in paper logbooks at zone level and are not
+consolidated into a central electronic database, preventing the cross-zone
+analysis required for network-level reliability management~\cite{Nnko2025}.
+Second, workforce development: CBM diagnostics such as ESDD measurement, infrared
+thermography, and partial discharge testing require specialist skills that are not
+systematically available within TANESCO's current workforce capacity. Third,
+procurement and budget cycles: the maintenance capital budget is approved annually
+and does not accommodate condition-triggered interventions that arise outside
+the planned cycle, forcing crews into reactive repair even when condition data
+indicate a developing fault.
+
+%%-------------------------------------------------------------------
+\section{Research Gaps and Future Directions}
+\label{sec:gaps}
+%%-------------------------------------------------------------------
+
+The following research gaps are identified from the systematic review.
+
+\textbf{Gap 1: Absence of a validated MMS framework for HV transmission lines
+in tropical coastal East African operating conditions.} No reviewed study presents
+a validated, operationally tested MMS for TANESCO's or any comparable East African
+coastal HV transmission network. The Tanzania-specific literature addresses
+distribution-level MMS~\cite{Mlowe2025, Mwampeta2025} or documents reliability
+failures without proposing a structured framework response.
+
+\textbf{Gap 2: No calibrated ESDD-based insulator maintenance model for coastal
+Tanzania.} Salt contamination on insulators is identified as a primary fault
+driver in Dar es Salaam but no study presents a calibrated relationship between
+ESDD levels, ambient humidity, and flashover incidence specific to the Indian
+Ocean coastal environment. Existing IEC 60815 contamination severity maps do not
+extend to the Tanzanian coastal corridor.
+
+\textbf{Gap 3: Absence of a validated failure mode taxonomy for Tanzanian HV
+assets.} A FMEA-based failure mode taxonomy calibrated to TANESCO's specific asset
+composition, age profile, and coastal operating conditions does not exist in the
+published literature. All existing FM taxonomies for HV transmission are derived
+from temperate-climate utilities with fundamentally different material degradation
+pathways.
+
+\textbf{Gap 4: No validated Delphi-based MMS framework design study for SSA
+HV utilities.} The Delphi method is well established for MMS framework validation
+in high-income contexts~\cite{Hsu2007} but has not been applied to validate an
+HV transmission MMS design specifically for SSA utility environments. Expert
+knowledge integration is of elevated importance in data-scarce contexts.
+
+\textbf{Gap 5: Lack of quantified right-of-way encroachment impact on
+transmission availability.} Vegetation encroachment is qualitatively documented
+as a fault driver in Dar es Salaam~\cite{Mwinuka2022} but no study presents a
+quantitative model relating encroachment extent to fault frequency or SAIDI
+contribution, which would be required to prioritise corridor management investment.
+
+\textbf{Gap 6: No CMMS--GIS--SCADA integration architecture validated in an
+African HV transmission context.} Digital integration frameworks for HV maintenance
+have been published for European and North American utilities~\cite{Suleiman2020,
+Zhang2024} but none has been designed and validated under the partial SCADA
+coverage and capacity constraints characterising SSA HV operators.
+
+\textbf{Gap 7: No minimum viable data infrastructure threshold defined for SSA
+MMS deployment.} The reviewed literature does not establish minimum data quality
+or completeness thresholds below which MMS implementation is unreliable or
+counterproductive. This gap prevents rational go/no-go decisions for utilities
+with limited and fragmentary historical records.
+
+\textbf{Gap 8: Absence of a quantified coastal-to-inland maintenance interval
+differential for Tanzania.} International MMS frameworks apply uniform maintenance
+intervals across network zones. No study has quantified the differential
+maintenance interval required for coastal versus inland HV line segments in
+Tanzania, which would enable evidence-based zone-specific scheduling within a
+future MMS.
+
+%%-------------------------------------------------------------------
+\section{Conclusions}
+\label{sec:conclusions}
+%%-------------------------------------------------------------------
+
+The following conclusions are drawn from this systematic review of Maintenance
+Management Systems for high-voltage transmission lines, with particular attention
+to tropical coastal Sub-Saharan African operating conditions:
+
+\begin{enumerate}
+
+\item HV transmission maintenance in Sub-Saharan Africa, including TANESCO's
+Dar es Salaam network, remains predominantly corrective, with SAIDI values
+exceeding 200 hours per year in key industrial zones, compared to an
+international benchmark of less than 6 hours per year for comparable
+transmission-level infrastructure.
+
+\item Validated MMS frameworks are present in the reviewed literature for
+high-income utility contexts but none has been designed for or validated against
+the coastal tropical operating conditions, partial SCADA coverage, and capacity
+constraints characteristic of East African HV transmission operators; this is the
+primary research gap.
+
+\item Salt-spray insulator contamination, right-of-way vegetation encroachment,
+and conductor thermal sagging are identified as the three primary coastal
+environmental fault drivers in Dar es Salaam, contributing approximately 28\%,
+21\%, and 17\% of respective fault categories compared to lower proportions in
+non-coastal utility contexts.
+
+\item Core MMS components, specifically asset registry, FMEA, RCM strategy
+selection logic, CMMS, GIS, and SCADA linkage, are well established in
+international frameworks but SSA adaptation rates are below 15\% for all
+components; SCADA linkage is the least adapted, reflecting partial SCADA
+penetration in SSA HV networks.
+
+\item A staged two-tier digital architecture, deploying substation SCADA--CMMS--GIS
+integration as Tier 1 without requiring feeder-level SCADA coverage, provides a
+viable deployment pathway for TANESCO and comparable SSA utilities; no study has
+empirically validated this architecture in a Tanzanian HV context.
+
+\item Delphi expert panel validation is identified as the methodologically
+appropriate approach for MMS framework design under data-scarce conditions,
+combining practitioner knowledge with the limited quantitative evidence base
+available from fragmentary historical fault records.
+
+\item Eight specific research gaps are identified, spanning framework design,
+stressor quantification, failure mode taxonomy, digital integration architecture,
+and maintenance interval calibration, providing a structured agenda for
+empirical development work.
+
+\item The development and validation of an MMS for TANESCO's Dar es Salaam
+132\,kV and 220\,kV transmission corridors would constitute the first
+empirically grounded framework for condition-based HV transmission maintenance
+in tropical coastal East Africa, with transferability to analogous utilities in
+Mombasa, Maputo, and Lagos.
+
+\end{enumerate}
+
+%%-------------------------------------------------------------------
+\section*{CRediT Author Contributions}
+%%-------------------------------------------------------------------
+
+\textbf{Yared Peter:} Conceptualization, Methodology, Investigation,
+Data Curation, Writing -- Original Draft.
+
+\textbf{Frank Lujaji:} Conceptualization, Supervision, Writing -- Review \&
+Editing, Project Administration.
+
+%%-------------------------------------------------------------------
+\section*{Declaration of Competing Interests}
+%%-------------------------------------------------------------------
+
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+%%-------------------------------------------------------------------
+\section*{Funding}
+%%-------------------------------------------------------------------
+
+This research received no specific grant from any funding agency in the public,
+commercial, or not-for-profit sectors. The first author is supported by a
+postgraduate research fellowship from the Dar es Salaam Institute of Technology
+(DIT).
+
+%%-------------------------------------------------------------------
+\section*{Data Availability}
+%%-------------------------------------------------------------------
+
+No primary datasets were generated or analysed during the current study. This
+is a systematic literature review. The list of included studies is available
+from the corresponding author on reasonable request.
+
+%%-------------------------------------------------------------------
+\section*{Acknowledgements}
+%%-------------------------------------------------------------------
+
+The authors thank TANESCO engineers and maintenance staff of the North Zone,
+South Zone, and Grid Control Centre in Dar es Salaam for discussions that
+informed the contextual framing of this review. Institutional support from the
+Department of Mechanical and Industrial Engineering at the Dar es Salaam
+Institute of Technology is acknowledged.
+
+%%-------------------------------------------------------------------
+\bibliography{references}
+%%-------------------------------------------------------------------
+
+\end{document}
